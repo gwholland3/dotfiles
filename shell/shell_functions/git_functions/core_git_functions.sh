@@ -444,11 +444,10 @@ function git_get_branch() {
    local branch_name="$1"
 
    # Pull latest state from remote
-   g sync
+   g fetch origin "$branch_name"
 
    # Check out requested branch locally, and align it with remote if necessary
-   g checkout "$branch_name"
-   g reset --hard origin/"$branch_name"
+   g checkout -B "$branch_name" origin/"$branch_name"
 }
 alias g_get_branch='git_get_branch'
 
