@@ -16,7 +16,6 @@ function my_test_function() {
    echo "EXP_VAR: $EXP_VAR"
 }
 
-# I've only bothered to write these functions for zsh for now.
 if [ $SHELL = "/bin/zsh" ]; then
    # Updates the shell prompt to only show the current working directory for the rest of the shell session, for anonymized copy-pasting of terminal output.
    function anon() {
@@ -28,6 +27,18 @@ if [ $SHELL = "/bin/zsh" ]; then
    function unanon() {
       [[ -n $ORIGINAL_PROMPT ]] && PROMPT=$ORIGINAL_PROMPT
       unset ORIGINAL_PROMPT
+   }
+elif [ -n "$BASH_VERSION" ]; then
+   # Updates the shell prompt to only show the current working directory for the rest of the shell session, for anonymized copy-pasting of terminal output.
+   function anon() {
+      [[ -z $ORIGINAL_PS1 ]] && ORIGINAL_PS1=$PS1
+      PS1='\W \$ '
+   }
+
+   # Undoes anon().
+   function unanon() {
+      [[ -n $ORIGINAL_PS1 ]] && PS1=$ORIGINAL_PS1
+      unset ORIGINAL_PS1
    }
 fi
 
